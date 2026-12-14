@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>يامال العز</title>
 <meta name="claude:search" content="صفحة مبادرة وطنية باسم يامال العز لروضة أطفال، فيها استوديو لتصميم بطاقات وطنية. يختار الزائر خلفية من ألوان ورموز وطنية ومعالم سعودية وصحراء ونخيل، ثم يكتب عبارة واسما ويحمل البطاقة صورة. تصميم أخضر وذهبي ورملي مهيأ للجوال، يشبه صانع بطاقات المناسبات.">
+<meta name="description" content="مبادرة يامال العز من الروضة الثالثة بالغوث: صمم بطاقتك الوطنية بخلفيات من معالم المملكة ورموزها، واحفظها وشاركها.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wd7-sites.github.io/yamal-alezz/">
+<meta property="og:title" content="يامال العز | صمم بطاقتك الوطنية">
+<meta property="og:description" content="مبادرة الروضة الثالثة بالغوث. اختر قالبا ملكيا أو معلما من معالم المملكة، واكتب اسمك، واحفظ بطاقتك وشاركها.">
+<meta property="og:image" content="https://wd7-sites.github.io/yamal-alezz/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="ar_SA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#063d27">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;500;700;800&family=Marhey:wght@700&family=El+Messiri:wght@700&family=Amiri:wght@700&family=Aref+Ruqaa:wght@700&family=Lalezar&family=Cairo:wght@800&display=swap" rel="stylesheet">
@@ -269,6 +279,7 @@ input[type=range]{width:100%;accent-color:var(--gold);height:44px}
 .mem{background:rgba(255,255,255,.08);border-radius:18px;padding:18px 20px;box-shadow:inset 0 0 0 1px rgba(226,179,82,.3)}
 .mem span{display:block;color:#f6dfa4;font-size:15px}
 .mem strong{display:block;font:700 26px/1.25 "Reem Kufi",sans-serif;color:#fff}
+.wa{grid-column:1/-1;justify-self:start}.btn svg{flex:none}
 .mem.wide{grid-column:1/-1;background:#f6e7bf;color:#2b1a0b}
 .mem.wide span{color:#7a5a2c}.mem.wide strong{color:#063d27}
 @media(min-width:900px){.ab{grid-template-columns:1fr 1.1fr}}
@@ -283,6 +294,7 @@ input[type=range]{width:100%;accent-color:var(--gold);height:44px}
     <div class="mem wide"><span>الجهة</span><strong>الروضة الثالثة بالغوث</strong></div>
     <div class="mem"><span>مديرة الروضة</span><strong>سحر الخدري</strong></div>
     <div class="mem"><span>مسؤولة الثقافة المؤسسية</span><strong>عزة محمد</strong></div>
+    <a class="btn gold wa" data-wa href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.2A8.5 8.5 0 1 1 20 11.5z"/><path d="M9 9.5c.3 1.6 1.9 3.6 4 4.5l1.2-1.1 1.8.8"/></svg>شارك المبادرة عبر واتساب</a>
   </div>
  </div>
 </section>
@@ -296,6 +308,7 @@ input[type=range]{width:100%;accent-color:var(--gold);height:44px}
 <footer class="band foot">
   <strong>يامال العز</strong>
   <p>الروضة الثالثة بالغوث 2026</p>
+  <p><a data-wa href="#" target="_blank" rel="noopener">شارك المبادرة عبر واتساب</a></p>
 </footer>
 
 <style>
@@ -311,7 +324,7 @@ input[type=range]{width:100%;accent-color:var(--gold);height:44px}
   <div class="dlg-box">
     <img id="outImg" alt="بطاقتك الوطنية">
     <p>بطاقتك جاهزة. إذا لم يبدأ التحميل، اضغط مطولا على الصورة واختر حفظ الصورة.</p>
-    <div class="row"><a class="btn gold" id="dl" download="yamal-alezz.png">تحميل الصورة</a><button class="btn ghost" id="close" type="button">رجوع للتصميم</button></div>
+    <div class="row"><a class="btn gold" id="dl" download="yamal-alezz.png">تحميل الصورة</a><a class="btn ghost" data-wa href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.2A8.5 8.5 0 1 1 20 11.5z"/><path d="M9 9.5c.3 1.6 1.9 3.6 4 4.5l1.2-1.1 1.8.8"/></svg>ادع أهلك للمبادرة</a><button class="btn ghost" id="close" type="button">رجوع للتصميم</button></div>
   </div>
 </div>
 
@@ -595,6 +608,8 @@ $('#save').addEventListener('click',async()=>{const blob=await render();if(!blob
  if(dls){try{await dls.save({filename:'yamal-alezz.png',data:blob});return}catch(e){if(e&&e.code==='declined')return}}
  try{const a=document.createElement('a');a.href=lastUrl;a.download='yamal-alezz.png';document.body.appendChild(a);a.click();a.remove()}catch(e){}$('#dlg').hidden=false});
 $('#close').addEventListener('click',()=>$('#dlg').hidden=true);
+const WAMSG='🇸🇦 يامال العز\nمبادرة الروضة الثالثة بالغوث\n\nصمم بطاقتك الوطنية باسمك أو باسم طفلك، واحفظها وشاركها مع أهلك 💚\n\nhttps://wd7-sites.github.io/yamal-alezz/';
+document.querySelectorAll('[data-wa]').forEach(a=>{a.href='https://wa.me/?text='+encodeURIComponent(WAMSG);a.target='_blank';a.rel='noopener'});
 const openBig=()=>{$('#bigImg').src=cv.toDataURL('image/png');$('#big').hidden=false};$('#zoom').addEventListener('click',openBig);cv.addEventListener('click',openBig);$('#big').addEventListener('click',()=>$('#big').hidden=true);
 {const pw=$('#pvw'),st=$('#studio');let mini=false;const chk=()=>{const y=window.scrollY-st.offsetTop;const m=mini?y>20:y>140;if(m!==mini){mini=m;pw.classList.toggle('mini',m)}};window.addEventListener('scroll',chk,{passive:true});chk()}
 $('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg')$('#dlg').hidden=true});
