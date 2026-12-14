@@ -127,12 +127,14 @@ input[type=range]{width:100%;accent-color:var(--gold);height:44px}
 .act .btn.ghost:hover{background:rgba(255,255,255,.16)}
 .act .t{display:none}
 .ctl{padding-bottom:26px}
-@media(max-width:899px){#cv{max-height:32svh}.pv{padding:5px;border-radius:12px}.pv-wrap{padding-block:6px 8px;box-shadow:0 10px 16px -12px rgba(0,0,0,.6)}.thumbs{grid-template-columns:repeat(auto-fill,minmax(86px,1fr))}}
+.zoom{position:absolute;top:12px;left:12px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;display:grid;place-items:center;background:rgba(3,34,22,.75);color:#f6dfa4;box-shadow:inset 0 0 0 1px rgba(226,179,82,.5)}.zoom svg{width:20px;height:20px}#cv{cursor:zoom-in}
+.big{position:fixed;inset:0;z-index:60;background:rgba(2,20,13,.92);display:grid;place-items:center;padding:14px}.big[hidden]{display:none}.big img{max-width:100%;max-height:100%;border-radius:8px;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+@media(max-width:899px){#cv{max-height:min(60svh,560px);transition:max-height .25s ease}.pv-wrap.mini #cv{max-height:34svh}.pv{padding:5px;border-radius:12px}.pv-wrap{padding-block:6px 8px;box-shadow:0 10px 16px -12px rgba(0,0,0,.6)}.thumbs{grid-template-columns:repeat(auto-fill,minmax(86px,1fr))}}
 .note{font-size:13px;color:#cfe0d4;margin:10px 0 0}
 @media(min-width:900px){
  .st-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:start}
  .pv-wrap{top:72px;padding:0}
- #cv{max-height:min(74svh,720px)}
+ #cv{max-height:min(82svh,860px)}
  .act{margin:18px 0 0}
 }
 </style>
@@ -147,7 +149,7 @@ input[type=range]{width:100%;accent-color:var(--gold);height:44px}
     </ol>
   </div>
   <div class="st-grid">
-    <div class="pv-wrap"><div class="pv"><canvas id="cv" width="720" height="900" aria-label="معاينة البطاقة"></canvas></div></div>
+    <div class="pv-wrap" id="pvw"><div class="pv"><button type="button" class="zoom" id="zoom" aria-label="تكبير البطاقة" title="تكبير البطاقة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><canvas id="cv" width="720" height="900" aria-label="معاينة البطاقة"></canvas></div></div>
     <div class="ctl">
       <div class="tabs" role="tablist" id="tabs">
         <button role="tab" data-t="bg" aria-selected="true">الخلفية</button>
@@ -304,6 +306,7 @@ input[type=range]{width:100%;accent-color:var(--gold);height:44px}
 .dlg p{margin:0;text-align:center;font-size:15px}
 .dlg .row{justify-content:center}
 </style>
+<div class="big" id="big" hidden role="dialog" aria-label="البطاقة مكبرة"><img id="bigImg" alt="البطاقة مكبرة"></div>
 <div class="dlg" id="dlg" hidden role="dialog" aria-modal="true" aria-label="بطاقتك جاهزة">
   <div class="dlg-box">
     <img id="outImg" alt="بطاقتك الوطنية">
@@ -592,8 +595,10 @@ $('#save').addEventListener('click',async()=>{const blob=await render();if(!blob
  if(dls){try{await dls.save({filename:'yamal-alezz.png',data:blob});return}catch(e){if(e&&e.code==='declined')return}}
  try{const a=document.createElement('a');a.href=lastUrl;a.download='yamal-alezz.png';document.body.appendChild(a);a.click();a.remove()}catch(e){}$('#dlg').hidden=false});
 $('#close').addEventListener('click',()=>$('#dlg').hidden=true);
+const openBig=()=>{$('#bigImg').src=cv.toDataURL('image/png');$('#big').hidden=false};$('#zoom').addEventListener('click',openBig);cv.addEventListener('click',openBig);$('#big').addEventListener('click',()=>$('#big').hidden=true);
+{const pw=$('#pvw'),st=$('#studio');let mini=false;const chk=()=>{const y=window.scrollY-st.offsetTop;const m=mini?y>20:y>140;if(m!==mini){mini=m;pw.classList.toggle('mini',m)}};window.addEventListener('scroll',chk,{passive:true});chk()}
 $('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg')$('#dlg').hidden=true});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#dlg').hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#dlg').hidden=true;$('#big').hidden=true}});
 try{if(navigator.canShare&&navigator.canShare({files:[new File([new Blob(['x'])],'t.png',{type:'image/png'})]}))$('#share').hidden=false}catch(e){}
 $('#share').addEventListener('click',async()=>{try{const blob=await render();await navigator.share({files:[new File([blob],'yamal-alezz.png',{type:'image/png'})],title:'يامال العز'})}catch(e){}});
 
